@@ -25,6 +25,18 @@ def read_env(path):
             result[key.strip()] = value.strip().strip('"').strip("'")
     return result
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def healthy_status(name, status):
+    # Dedicated health endpoints must succeed, not redirect or return login errors.
+    if name in ('metabase', 'n8n'):
+        return status == 200
+    return 200 <= status < 400 or status in (401, 403)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--env-file', type=Path, default=Path(__file__).resolve().parent.parent / '.env')
@@ -36,19 +48,19 @@ def main():
     config = read_env(args.env_file)
     failed = False
     for name, (prefix, default_port, path) in APPS.items():
-        port = config.get(prefix + '_PORT', default_port)
+        port = os.environ.get(prefix + '_PORT', config.get(prefix + '_PORT', default_port))
         url = f'http://{args.host}:{port}{path}'
         try:
             request = urllib.request.Request(url, headers={'User-Agent': 'MadMallard-HealthCheck/1.0'})
-            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPRedirectHandler())
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
             with opener.open(request, timeout=args.timeout) as response:
                 status = response.status
-            healthy = status < 500
+            healthy = healthy_status(name, status)
             print(f'{"OK" if healthy else "FAIL"} {name:10} HTTP {status} {url}')
             failed |= not healthy
         except urllib.error.HTTPError as exc:
             # Login and initial-setup pages can require authentication.
-            healthy = exc.code in (401, 403, 404)
+            healthy = healthy_status(name, exc.code)
             print(f'{"OK" if healthy else "FAIL"} {name:10} HTTP {exc.code} {url}')
             failed |= not healthy
         except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
