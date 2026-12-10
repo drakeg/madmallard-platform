@@ -23,3 +23,10 @@ Acceptance: a new operator can configure, launch, monitor and recover the suite 
 - [ ] Define supported app bundle, onboarding checklist, security baseline and support boundaries.
 - [ ] Pilot with a consenting SMB and collect measured setup effort and willingness-to-pay feedback.
 Acceptance: repeatable pilot deployment and evidence-backed value proposition.
+
+## Sprint 2A — Commercial white-label foundation (in progress)
+- [x] Record component eligibility and add fail-closed readiness checker with regression tests.
+- [ ] Verify licensing and branding evidence per deployed version; evaluate automation replacement.
+- [ ] Implement database-backed owner bootstrap, role delegation and branded portal.
+- [ ] Verify customer branding across application surfaces and isolated deployments.
+Acceptance: commercial readiness checker passes with reviewed evidence, end-to-end branding and security tests pass. Sprint 1 runtime verification remains open.
