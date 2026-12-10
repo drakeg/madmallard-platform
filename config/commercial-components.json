@@ -1,0 +1,31 @@
+{
+  "components": [
+    {
+      "service": "n8n",
+      "status": "blocked",
+      "reason": "OEM editor retains branding; commercial use requires appropriate agreement",
+      "source": "https://n8n.io/oem/"
+    },
+    {
+      "service": "metabase",
+      "status": "review",
+      "reason": "AGPL and embedding terms require review",
+      "source": "https://www.metabase.com/license"
+    },
+    {
+      "service": "matomo",
+      "status": "review",
+      "reason": "Verify branding coverage and redistribution terms"
+    },
+    {
+      "service": "chatwoot",
+      "status": "review",
+      "reason": "Verify edition-specific branding and license"
+    },
+    {
+      "service": "horilla",
+      "status": "review",
+      "reason": "Verify white-label surfaces, license and migration safety"
+    }
+  ]
+}
