@@ -30,3 +30,12 @@ jobs:
             echo 'Removed analytics integration reference detected' >&2
             exit 1
           fi
+  portal:
+    runs-on: ubuntu-latest
+    env:
+      PORTAL_SECRET_KEY: ci-only-not-a-production-secret
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m pip install -r portal/requirements.txt
+      - run: python3 portal/manage.py makemigrations --check --dry-run
+      - run: python3 portal/manage.py test workspace

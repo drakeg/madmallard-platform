@@ -30,3 +30,6 @@ Acceptance: repeatable pilot deployment and evidence-backed value proposition.
 - [ ] Implement database-backed owner bootstrap, role delegation and branded portal.
 - [ ] Verify customer branding across application surfaces and isolated deployments.
 Acceptance: commercial readiness checker passes with reviewed evidence, end-to-end branding and security tests pass. Sprint 1 runtime verification remains open.
+
+- [x] Add standalone authenticated portal prototype with database-backed name and color, admin and regression tests.
+- [ ] Integrate portal into Compose, add secure browser owner setup and delegated roles, verify runtime.

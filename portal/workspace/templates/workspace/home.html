@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ brand.name }}</title></head>
+<body style="margin:0;font:16px system-ui;background:#f5f7fa;color:#172033">
+<header style="background:{{ brand.color }};color:white;padding:24px"><h1>{{ brand.name }}</h1></header>
+<main style="max-width:960px;margin:32px auto;padding:20px"><h2>Welcome, {{ request.user.username }}</h2><p>Your business workspace</p>
+{% if request.user.is_staff %}<p><a href="/admin/">Administration</a></p>{% endif %}
+<p>Application integrations are pending verification.</p>
+<form method="post" action="/admin/logout/">{% csrf_token %}<button>Sign out</button></form></main></body></html>
