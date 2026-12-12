@@ -9,3 +9,5 @@ Maintain Shields.io badges directly below README H1. Inspect Compose, workflows 
 Keep local Docker Compose data persistent. Default services to loopback unless LAN exposure is explicitly configured with firewall and application URL settings. Maintain sprint plans and backlog with acceptance criteria, document releases under SemVer, and never commit credentials.
 
 Commercial goal: make an SMB-ready, supportable business-app deployment with minimal administration and a credible paid onboarding/support offering. Do not claim validated customer demand.
+
+Commercial release gate: customer branding must cover login, navigation, reports, emails and widgets; preserve required legal notices. No component may ship commercially without version-specific license and branding evidence. Run `python3 scripts/check-commercial-readiness.py` before commercial packaging. Never remove existing internal services or data solely because commercial approval is pending.
