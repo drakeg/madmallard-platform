@@ -41,7 +41,7 @@ For access from other computers, see [LAN deployment guidance](docs/local-networ
 
 ## Customer workspace prototype
 
-The standalone Django portal is an early local-test foundation, not yet part of the Compose bundle. It uses a separate SQLite database and Django authentication. From the repository root:
+The standalone Django portal is an early local-test foundation, available through an optional Compose overlay. It uses a separate SQLite database and Django authentication. From the repository root:
 
 ```sh
 python3 -m venv .venv
@@ -53,7 +53,18 @@ python3 portal/manage.py createsuperuser
 python3 portal/manage.py runserver --insecure 127.0.0.1:8090
 ```
 
-Visit http://127.0.0.1:8090/admin/ to configure Branding and users. Retain the generated secret securely between restarts. No public registration is provided. The development server is loopback testing only; production WSGI, TLS, SSO, logo uploads and Compose integration remain outstanding.
+Visit http://127.0.0.1:8090/admin/ to configure Branding and users. Retain the generated secret securely between restarts. No public registration is provided. The development server is loopback testing only; TLS, SSO and logo uploads remain outstanding.
 
 ## Licensing
 The original orchestration, scripts and documentation in this repository are MIT licensed. Referenced third-party applications and container images retain their own respective licenses and trademark rights. See [LICENSE](LICENSE).
+
+### Optional containerized workspace
+
+Set a unique persistent PORTAL_SECRET_KEY in your private .env. Run:
+
+```sh
+docker compose -f compose.yaml -f compose.portal.yaml up -d --build portal
+docker compose -f compose.yaml -f compose.portal.yaml exec portal python manage.py createsuperuser
+```
+
+Open http://127.0.0.1:8090/. The portal uses Gunicorn and a dedicated persistent volume. PORTAL_PORT changes the host port. Keep loopback binding until TLS and access controls are configured. Existing databases are unaffected. Back up portal_data before upgrades.
