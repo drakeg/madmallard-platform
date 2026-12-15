@@ -11,5 +11,5 @@
 | P2 | SMB onboarding pilot | Setup time measured and prospective customer feedback recorded | Planned |
 | P0 | Commercial component eligibility | Version-specific license and branding evidence for every shipped app | In progress |
 | P0 | Horilla security upgrade | Isolated migration, roster validation, backup/restore and telemetry opt-out | Open |
-| P1 | Branded portal | Owner bootstrap, database-backed settings, role delegation, custom logo and colors | Planned |
+| P1 | Branded portal | Owner bootstrap, database-backed settings, role delegation, custom logo and colors | In progress |
 | P1 | Automation replacement | Evaluate commercially compatible open-source engine with branding and migration path | Planned |
