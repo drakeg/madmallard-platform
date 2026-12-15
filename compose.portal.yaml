@@ -1,0 +1,21 @@
+# Optional overlay; existing default deployment remains unchanged.
+services:
+  portal:
+    build: ./portal
+    restart: unless-stopped
+    environment:
+      PORTAL_SECRET_KEY: ${PORTAL_SECRET_KEY:?Set PORTAL_SECRET_KEY}
+      PORTAL_DB: /data/portal.sqlite3
+      PORTAL_ALLOWED_HOSTS: ${PORTAL_ALLOWED_HOSTS:-localhost,127.0.0.1}
+    ports:
+      - "${PORTAL_BIND_IP:-127.0.0.1}:${PORTAL_PORT:-8090}:8090"
+    volumes:
+      - portal_data:/data
+    networks: [frontend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz/', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  portal_data:
