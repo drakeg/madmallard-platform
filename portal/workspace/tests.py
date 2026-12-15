@@ -15,3 +15,6 @@ class PortalTests(TestCase):
     def test_invalid_color(self):
         with self.assertRaises(ValidationError):
             Branding(color="invalid").full_clean()
+
+    def test_health(self):
+        self.assertEqual(self.client.get("/healthz/").json(), {"status": "ok"})
