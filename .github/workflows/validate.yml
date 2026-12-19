@@ -39,3 +39,10 @@ jobs:
       - run: python3 -m pip install -r portal/requirements.txt
       - run: python3 portal/manage.py makemigrations --check --dry-run
       - run: python3 portal/manage.py test workspace
+      - name: Build and smoke-test portal container
+        run: |
+          docker build -t portal-ci ./portal
+          docker run -d --name portal-ci -e PORTAL_SECRET_KEY=ci-only-secret -e PORTAL_DB=/data/portal.sqlite3 -p 127.0.0.1:8090:8090 portal-ci
+          trap 'docker logs portal-ci; docker rm -f portal-ci' EXIT
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 --retry-max-time 45 --max-time 3 http://127.0.0.1:8090/healthz/
+          curl --fail http://127.0.0.1:8090/static/admin/css/base.css >/dev/null

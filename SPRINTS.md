@@ -33,3 +33,6 @@ Acceptance: commercial readiness checker passes with reviewed evidence, end-to-e
 
 - [x] Add standalone authenticated portal prototype with database-backed name and color, admin and regression tests.
 - [ ] Integrate portal into Compose, add secure browser owner setup and delegated roles, verify runtime.
+
+- [x] Add optional portal Compose overlay, WSGI server, persistent volume and container smoke-test CI.
+- [ ] Verify CI and live deployment; implement browser owner bootstrap and delegated roles.
